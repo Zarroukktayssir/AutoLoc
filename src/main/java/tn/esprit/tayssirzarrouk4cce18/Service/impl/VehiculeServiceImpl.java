@@ -11,6 +11,7 @@ import tn.esprit.tayssirzarrouk4cce18.Repository.EquipementRepository;
 import tn.esprit.tayssirzarrouk4cce18.Repository.VehiculeRepository;
 import tn.esprit.tayssirzarrouk4cce18.Service.VehiculeService;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
+import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeMapper;
 
 import java.util.List;
 import java.util.Optional;
@@ -21,13 +22,16 @@ public class VehiculeServiceImpl implements VehiculeService {
     private final VehiculeRepository vehiculeRepository;
     private final AgenceRepository agenceRepository;
     private final EquipementRepository equipementRepository;
+    private final VehiculeMapper vehiculeMapper;
 
     public VehiculeServiceImpl(VehiculeRepository vehiculeRepository,
                                AgenceRepository agenceRepository,
-                               EquipementRepository equipementRepository) {
+                               EquipementRepository equipementRepository,
+                               VehiculeMapper vehiculeMapper) {
         this.vehiculeRepository = vehiculeRepository;
         this.agenceRepository = agenceRepository;
         this.equipementRepository = equipementRepository;
+        this.vehiculeMapper = vehiculeMapper;
     }
 
     @Override
@@ -121,25 +125,14 @@ public class VehiculeServiceImpl implements VehiculeService {
         return vehiculeRepository.save(vehicule);
     }
 
-    @Override
     public VehiculeDto toDto(Vehicule vehicule) {
-        VehiculeDto dto = new VehiculeDto();
-        dto.setId(vehicule.getIdVehicule());
-        dto.setImmatriculation(vehicule.getImmatriculation());
-        dto.setMarque(vehicule.getMarque());
-        dto.setModele(vehicule.getModele());
-        dto.setCategorie(vehicule.getCategorie());
-        dto.setTarifJournalier(vehicule.getTarifJournalier());
-        if (vehicule.getAgence() != null) {
-            dto.setNomAgence(vehicule.getAgence().getNom());
-        }
-        return dto;
+        return vehiculeMapper.toDto(vehicule);
     }
 
     @Override
     public VehiculeDto getVehiculeDtoById(Long id) {
         Vehicule vehicule = vehiculeRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable : " + id));
-        return toDto(vehicule);
+        return vehiculeMapper.toDto(vehicule);
     }
 }

@@ -28,7 +28,7 @@ public interface VehiculeService {
 
     Vehicule addVehiculeAndAssignAgence(Vehicule vehicule, Long idAgence);
 
-    VehiculeDto toDto(Vehicule vehicule);
+    // VehiculeDto toDto(Vehicule vehicule);
 
     VehiculeDto getVehiculeDtoById(Long id);
 }
