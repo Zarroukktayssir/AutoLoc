@@ -4,12 +4,16 @@ import java.math.BigDecimal;
 import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 
 public class VehiculeDto {
+    Long id;
     String immatriculation;
     String marque;
     String modele;
     CategorieVehicule categorie;
     BigDecimal tarifJournalier;
     String nomAgence;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
     public String getImmatriculation() { return immatriculation; }
     public void setImmatriculation(String immatriculation) { this.immatriculation = immatriculation; }

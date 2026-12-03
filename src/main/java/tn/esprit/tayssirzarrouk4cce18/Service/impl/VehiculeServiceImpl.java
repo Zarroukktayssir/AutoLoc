@@ -124,6 +124,7 @@ public class VehiculeServiceImpl implements VehiculeService {
     @Override
     public VehiculeDto toDto(Vehicule vehicule) {
         VehiculeDto dto = new VehiculeDto();
+        dto.setId(vehicule.getIdVehicule());
         dto.setImmatriculation(vehicule.getImmatriculation());
         dto.setMarque(vehicule.getMarque());
         dto.setModele(vehicule.getModele());
