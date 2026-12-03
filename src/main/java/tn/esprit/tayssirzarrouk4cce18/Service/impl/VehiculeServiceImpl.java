@@ -14,6 +14,7 @@ import tn.esprit.tayssirzarrouk4cce18.Service.VehiculeService;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -132,6 +133,16 @@ public class VehiculeServiceImpl implements VehiculeService {
     @Override
     public List<Vehicule> getVehiculeByCategory(CategorieVehicule categorieVehicule) {
         return vehiculeRepository.findByCategorie(categorieVehicule);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndAgenceNom(CategorieVehicule categorie, String nomAgence) {
+        return vehiculeRepository.findByCategorieAndAgenceNom(categorie, nomAgence);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorieAndTarifBetween(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax) {
+        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, tarifMin, tarifMax);
     }
 
     public VehiculeDto toDto(Vehicule vehicule) {

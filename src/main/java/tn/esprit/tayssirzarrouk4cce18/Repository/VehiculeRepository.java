@@ -11,7 +11,7 @@ public interface VehiculeRepository extends CrudRepository<Vehicule, Long> {
 
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
 
-    List<Vehicule> findByCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal tarif1, BigDecimal tarif2);
+    List<Vehicule> findByCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax);
 
     List<Vehicule> findByCategorieAndAgenceNom(CategorieVehicule categorie, String nom);
 }

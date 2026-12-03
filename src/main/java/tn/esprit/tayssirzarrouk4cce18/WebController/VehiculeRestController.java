@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Vehicule;
+
+import java.math.BigDecimal;
 import tn.esprit.tayssirzarrouk4cce18.Service.VehiculeService;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
 
@@ -130,5 +132,20 @@ public class VehiculeRestController {
     @Operation(summary = "Lister les vehicules par categorie")
     public List<Vehicule> getVehiculeByCategory(@PathVariable CategorieVehicule categorie) {
         return vehiculeService.getVehiculeByCategory(categorie);
+    }
+
+    @GetMapping("/byCategory/{categorie}/agence/{nomAgence}")
+    @Operation(summary = "Lister les vehicules d'une categorie appartenant a une agence donnee")
+    public List<Vehicule> getVehiculesByCategorieAndAgenceNom(@PathVariable CategorieVehicule categorie,
+                                                               @PathVariable String nomAgence) {
+        return vehiculeService.getVehiculesByCategorieAndAgenceNom(categorie, nomAgence);
+    }
+
+    @GetMapping("/byCategory/{categorie}/tarif")
+    @Operation(summary = "Lister les vehicules d'une categorie dont le tarif est entre un min et un max")
+    public List<Vehicule> getVehiculesByCategorieAndTarifBetween(@PathVariable CategorieVehicule categorie,
+                                                                  @RequestParam BigDecimal min,
+                                                                  @RequestParam BigDecimal max) {
+        return vehiculeService.getVehiculesByCategorieAndTarifBetween(categorie, min, max);
     }
 }
