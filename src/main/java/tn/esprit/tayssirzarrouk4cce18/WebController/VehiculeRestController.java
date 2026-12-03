@@ -121,7 +121,7 @@ public class VehiculeRestController {
     }
 
     @GetMapping("/dto/{id}")
-    public VehiculeDto getVehiculeeDtoById(@PathVariable Long id) {
-        return vehiculeService.getVehiculeeDtoById(id);
+    public VehiculeDto getVehiculeDtoById(@PathVariable Long id) {
+        return vehiculeService.getVehiculeDtoById(id);
     }
 }

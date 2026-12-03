@@ -30,5 +30,5 @@ public interface VehiculeService {
 
     VehiculeDto toDto(Vehicule vehicule);
 
-    VehiculeDto getVehiculeeDtoById(Long id);
+    VehiculeDto getVehiculeDtoById(Long id);
 }

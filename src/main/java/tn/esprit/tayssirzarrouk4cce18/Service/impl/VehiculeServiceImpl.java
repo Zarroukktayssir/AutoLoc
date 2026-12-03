@@ -116,10 +116,8 @@ public class VehiculeServiceImpl implements VehiculeService {
     @Override
     public Vehicule addVehiculeAndAssignAgence(Vehicule vehicule, Long idAgence) {
         Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable : " + idAgence));
-        if (agence != null) {
-            vehicule.setAgence(agence);
-        }
+                .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
+        vehicule.setAgence(agence);
         return vehiculeRepository.save(vehicule);
     }
 
@@ -138,8 +136,9 @@ public class VehiculeServiceImpl implements VehiculeService {
     }
 
     @Override
-    public VehiculeDto getVehiculeeDtoById(Long id) {
-        Vehicule vehicule = vehiculeRepository.findById(id).orElse(null);
+    public VehiculeDto getVehiculeDtoById(Long id) {
+        Vehicule vehicule = vehiculeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Vehicule introuvable : " + id));
         return toDto(vehicule);
     }
 }
