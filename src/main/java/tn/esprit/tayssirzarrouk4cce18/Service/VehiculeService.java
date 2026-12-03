@@ -1,5 +1,6 @@
 package tn.esprit.tayssirzarrouk4cce18.Service;
 
+import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Vehicule;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
 
@@ -27,7 +28,7 @@ public interface VehiculeService {
     Vehicule unassignedEquipement(Long idVehicule, Long idEquipement);
 
     Vehicule addVehiculeAndAssignAgence(Vehicule vehicule, Long idAgence);
-
+     List<Vehicule> getVehiculeByCategory(CategorieVehicule categorieVehicule);
     // VehiculeDto toDto(Vehicule vehicule);
 
     VehiculeDto getVehiculeDtoById(Long id);

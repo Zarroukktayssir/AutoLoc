@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Agence;
+import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Equipement;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Vehicule;
 import tn.esprit.tayssirzarrouk4cce18.Repository.AgenceRepository;
@@ -13,6 +14,7 @@ import tn.esprit.tayssirzarrouk4cce18.Service.VehiculeService;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeMapper;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,7 +38,9 @@ public class VehiculeServiceImpl implements VehiculeService {
 
     @Override
     public List<Vehicule> getAllVehicules() {
-        return vehiculeRepository.findAll();
+        List<Vehicule> list = new ArrayList<>();
+        vehiculeRepository.findAll().forEach(list::add);
+        return list;
     }
 
     @Override
@@ -123,6 +127,11 @@ public class VehiculeServiceImpl implements VehiculeService {
                 .orElseThrow(() -> new EntityNotFoundException("Agence introuvable : " + idAgence));
         vehicule.setAgence(agence);
         return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculeByCategory(CategorieVehicule categorieVehicule) {
+        return vehiculeRepository.findByCategorie(categorieVehicule);
     }
 
     public VehiculeDto toDto(Vehicule vehicule) {

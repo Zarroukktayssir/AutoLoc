@@ -6,6 +6,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Vehicule;
 import tn.esprit.tayssirzarrouk4cce18.Service.VehiculeService;
 import tn.esprit.tayssirzarrouk4cce18.WebController.Dto.VehiculeDto;
@@ -123,5 +124,11 @@ public class VehiculeRestController {
     @GetMapping("/dto/{id}")
     public VehiculeDto getVehiculeDtoById(@PathVariable Long id) {
         return vehiculeService.getVehiculeDtoById(id);
+    }
+
+    @GetMapping("/byCategory/{categorie}")
+    @Operation(summary = "Lister les vehicules par categorie")
+    public List<Vehicule> getVehiculeByCategory(@PathVariable CategorieVehicule categorie) {
+        return vehiculeService.getVehiculeByCategory(categorie);
     }
 }
