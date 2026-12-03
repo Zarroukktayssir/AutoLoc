@@ -132,17 +132,17 @@ public class VehiculeServiceImpl implements VehiculeService {
 
     @Override
     public List<Vehicule> getVehiculeByCategory(CategorieVehicule categorieVehicule) {
-        return vehiculeRepository.findByCategorie(categorieVehicule);
+        return vehiculeRepository.chercherParCategorie(categorieVehicule);
     }
 
     @Override
     public List<Vehicule> getVehiculesByCategorieAndAgenceNom(CategorieVehicule categorie, String nomAgence) {
-        return vehiculeRepository.findByCategorieAndAgenceNom(categorie, nomAgence);
+        return vehiculeRepository.chercherParCategorieEtAgence(categorie, nomAgence);
     }
 
     @Override
     public List<Vehicule> getVehiculesByCategorieAndTarifBetween(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax) {
-        return vehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, tarifMin, tarifMax);
+        return vehiculeRepository.chercherParCategorieEtTarif(categorie, tarifMin, tarifMax);
     }
 
     public VehiculeDto toDto(Vehicule vehicule) {

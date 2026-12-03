@@ -1,6 +1,8 @@
 package tn.esprit.tayssirzarrouk4cce18.Repository;
 
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 import tn.esprit.tayssirzarrouk4cce18.Domain.CategorieVehicule;
 import tn.esprit.tayssirzarrouk4cce18.Domain.Vehicule;
 
@@ -9,9 +11,15 @@ import java.util.List;
 
 public interface VehiculeRepository extends CrudRepository<Vehicule, Long> {
 
-    List<Vehicule> findByCategorie(CategorieVehicule categorie);
+    @Query("SELECT v FROM Vehicule v WHERE v.categorie = :categorie")
+    List<Vehicule> chercherParCategorie(@Param("categorie") CategorieVehicule categorie);
 
-    List<Vehicule> findByCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal tarifMin, BigDecimal tarifMax);
+    @Query("SELECT v FROM Vehicule v WHERE v.categorie = :categorie AND v.tarifJournalier BETWEEN :tarif1 AND :tarif2")
+    List<Vehicule> chercherParCategorieEtTarif(@Param("categorie") CategorieVehicule categorie,
+                                               @Param("tarif1") BigDecimal tarif1,
+                                               @Param("tarif2") BigDecimal tarif2);
 
-    List<Vehicule> findByCategorieAndAgenceNom(CategorieVehicule categorie, String nom);
+    @Query("SELECT v FROM Vehicule v WHERE v.categorie = :categorie AND v.agence.nom = :nom")
+    List<Vehicule> chercherParCategorieEtAgence(@Param("categorie") CategorieVehicule categorie,
+                                                @Param("nom") String nom);
 }
